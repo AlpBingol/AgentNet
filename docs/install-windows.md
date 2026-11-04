@@ -8,6 +8,9 @@ Windows browser. There is no native Windows build.
 - Windows 11, or Windows 10 22H2 with WSL from the Microsoft Store.
 - An x64 CPU with virtualization turned on in the BIOS/UEFI (it usually is).
 - A **Claude Code** account.
+- Optional: an account at another model provider (Anthropic API, Amazon Bedrock, OpenAI, OpenRouter, …), added
+  after the install in Settings → Providers (see the manual, "Providers"). OpenAI and OpenRouter also need Node.js 18 or
+  newer with `npm`.
 
 ## Steps
 

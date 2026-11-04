@@ -6,7 +6,8 @@ A headless install has no window: the same features, managed from a browser on a
 ## Requirements
 
 - Ubuntu 22.04, 24.04 or 26.04 (also Mint, Pop!_OS), x86_64, with SSH access and a user that can use `sudo`.
-- A **Claude Code** account, or another model provider you add yourself (see the manual, "Providers").
+- A **Claude Code** account, or another model provider you add yourself after the install (see the manual,
+  "Providers"). OpenAI and OpenRouter also need Node.js 18 or newer with `npm`.
 - An internet connection.
 
 ## Steps

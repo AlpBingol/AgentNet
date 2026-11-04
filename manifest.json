@@ -1,26 +1,26 @@
 {
   "kind": "agentnet-release",
-  "version": "0.1.2",
-  "date": "2026-10-29",
-  "notes": "# AgentNet Alpha 0.1.2\n\n## New\n\n- **Chat.** A new **Chat** page (top of the sidebar) is a regular chat with Claude inside AgentNet: formatted replies\n  with code blocks you can copy, tool-call cards, Chrome access, and **artifacts** (web pages, SVGs, documents, code)\n  shown in a side panel with live preview. Chats are also in scratch pads (**💬 Chat** in a pad's header) and the\n  command line (`agentnet chats`, `agentnet chat`).\n- **Task List folders.** Organise a project's tasks in nested folders; drag tasks onto folders.\n- **Browser access for headless installs.** `bash install.sh --headless --web` serves the same app to any browser on your\n  local network (private ranges only). `agentnet web` prints the links.\n- **Send to machine.** Hand a project over to another machine of your home Net (Projects page or\n  `agentnet net send`); its waiting tasks go with it.\n- **Start an agent on another machine.** The New agent dialog has Machine and Project pickers\n  (`agentnet start --on <machine>`).\n- **Tasks for projects on other machines** of your Net.\n- **Local model** (experimental): run agents on a local model server through OpenCode, with per-model limits.\n- **Settings → Run every agent without the jail** (off by default, with a confirmation).\n- **A friendlier command line.** `agentnet` alone opens a live console (agents, what needs you, to-dos); `agentnet help`\n  is short and per topic; mistyped commands get suggestions; Tab-completion with `agentnet completion install`.\n\n## Improved\n\n- Your theme and sound choices are also kept by AgentNet itself, so they survive a new browser, port or cleared data.\n- To-dos run on the machine that created them by default; another machine or \"any\" is opt-in.\n- The New agent dialog's folder browser works on the selected machine and warns when a folder can't be read or written.\n- Restarting a headless service picks up a changed setup (such as `--web`) right away.\n- The installer explains clearly when `--web` isn't supported by an older release.\n- The user manual and the install guides (Linux desktop, Linux headless, Windows with WSL2) were refreshed.\n\n## Fixed\n\n- Publishing and updating releases is more reliable.\n- `agentnet todo add --project` accepts the name of a project on another machine.",
+  "version": "0.1.3",
+  "date": "2026-11-04",
+  "notes": "# AgentNet Alpha 0.1.3\n\n## New\n\n- **Fallback when usage runs out.** Under Settings → Providers → Fallback, switch it on and list the providers to use\n  after your default one. When a provider runs out (your Claude plan's 5-hour or 7-day usage, a rate-limit or billing\n  error, or you mark it out), new agents start on the next provider of the list. In *switch* mode, running agents save\n  hand-over notes and continue there in a fresh session.\n  - Mark a provider out of usage for a few hours, or until you clear it.\n  - Each task can turn fallback off or set the last provider it may use (**Stop at**).\n  - Hand a running agent over to the next provider by hand.\n  - Command line: `agentnet providers fallback|limits|out|ok` and `agentnet switch-provider <agent>`.\n- **New provider recipes:** the **Anthropic API** (the same Claude models, billed per use to your own API key, a good\n  first fallback), **OpenAI** and **OpenRouter** (other companies' models, run in OpenCode). Add them under\n  Settings → Providers → Add.\n- **Every provider's models in every model list.** Each one shows its provider, for example \"Sonnet 5.5 (AWS Bedrock)\".\n  Picking one also picks the provider. In Settings → Providers you can:\n  - set what Fable, Opus, Sonnet and Haiku run at each provider;\n  - list the models a provider offers (Bedrock, gateways) and tick the ones the pickers show.\n  - Command line: `agentnet providers models|map|show|hide`.\n\n## Improved\n\n- The provider is picked next to the model and effort everywhere: New agent, to-dos and task defaults.\n- Agents that run on another provider are no longer wound down when your Claude subscription's usage runs low.\n- The welcome tutorial uses the same model list as the rest of the app, and mentions task folders and Chat.\n- The user manual covers providers, fallback and copying from terminals.\n\n## Fixed\n\n- **Copying from the built-in terminals works.** Select text, then press Ctrl+Shift+C, Ctrl+C, Ctrl+Insert, or\n  right-click. Before, the copy keys were sent to the program as Ctrl+C. Ctrl+C without a selection still stops the\n  program.\n- Installed releases now include the provider recipes, so Settings → Providers → Add lists them.\n- Scratch pads in a home Net of several machines: switching a pad's agent on or off no longer starts duplicate agents.\n  Only the machine running the pad's agent acts on the switch.",
   "assets": [
     {
-      "name": "AgentNet_0.1.2_amd64.deb",
+      "name": "AgentNet_0.1.3_amd64.deb",
       "platform": "linux-x64",
-      "sha256": "018bf811bf08e0c0c0558642f63c3fbd894a1bef878768598ae731e736b4b4c9",
-      "size": 1410002
+      "sha256": "2f011eb62026bce0342b19f278967bdcf5a8be7aef2a7bba85cd4460fde01300",
+      "size": 1409844
     },
     {
-      "name": "agentnet-alpha-0.1.2-linux-x64.tar.gz",
+      "name": "agentnet-alpha-0.1.3-linux-x64.tar.gz",
       "platform": "linux-x64",
-      "sha256": "be7d43b7402b4a2f0b988cfe87c24a66b8b37193f2eaedfeac7c73860b83d928",
-      "size": 42565658
+      "sha256": "1f88c4f2520f5af6fca7821802bb4240050d3e483276a9d6a9d88aa2d1dca977",
+      "size": 42591503
     },
     {
-      "name": "agentnet-headless-0.1.2-linux-x64.tar.gz",
+      "name": "agentnet-headless-0.1.3-linux-x64.tar.gz",
       "platform": "linux-x64-headless",
-      "sha256": "ac1b8c85f0dd615d1b4284ff23e89cad89da3a4f236891885ff46ca485a0a4bf",
-      "size": 42566799
+      "sha256": "a7d497bded77720d64e05b8d6b54951c8a90ab68ba3de537862342f797e6ec7d",
+      "size": 42592813
     }
   ]
 }

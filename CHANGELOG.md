@@ -1,5 +1,44 @@
 # Changelog
 
+## v0.1.3 (2026-11-04)
+
+## AgentNet Alpha 0.1.3
+
+### New
+
+- **Fallback when usage runs out.** Under Settings → Providers → Fallback, switch it on and list the providers to use
+  after your default one. When a provider runs out (your Claude plan's 5-hour or 7-day usage, a rate-limit or billing
+  error, or you mark it out), new agents start on the next provider of the list. In *switch* mode, running agents save
+  hand-over notes and continue there in a fresh session.
+  - Mark a provider out of usage for a few hours, or until you clear it.
+  - Each task can turn fallback off or set the last provider it may use (**Stop at**).
+  - Hand a running agent over to the next provider by hand.
+  - Command line: `agentnet providers fallback|limits|out|ok` and `agentnet switch-provider <agent>`.
+- **New provider recipes:** the **Anthropic API** (the same Claude models, billed per use to your own API key, a good
+  first fallback), **OpenAI** and **OpenRouter** (other companies' models, run in OpenCode). Add them under
+  Settings → Providers → Add.
+- **Every provider's models in every model list.** Each one shows its provider, for example "Sonnet 5.5 (AWS Bedrock)".
+  Picking one also picks the provider. In Settings → Providers you can:
+  - set what Fable, Opus, Sonnet and Haiku run at each provider;
+  - list the models a provider offers (Bedrock, gateways) and tick the ones the pickers show.
+  - Command line: `agentnet providers models|map|show|hide`.
+
+### Improved
+
+- The provider is picked next to the model and effort everywhere: New agent, to-dos and task defaults.
+- Agents that run on another provider are no longer wound down when your Claude subscription's usage runs low.
+- The welcome tutorial uses the same model list as the rest of the app, and mentions task folders and Chat.
+- The user manual covers providers, fallback and copying from terminals.
+
+### Fixed
+
+- **Copying from the built-in terminals works.** Select text, then press Ctrl+Shift+C, Ctrl+C, Ctrl+Insert, or
+  right-click. Before, the copy keys were sent to the program as Ctrl+C. Ctrl+C without a selection still stops the
+  program.
+- Installed releases now include the provider recipes, so Settings → Providers → Add lists them.
+- Scratch pads in a home Net of several machines: switching a pad's agent on or off no longer starts duplicate agents.
+  Only the machine running the pad's agent acts on the switch.
+
 ## v0.1.2 (2026-10-29)
 
 ## AgentNet Alpha 0.1.2

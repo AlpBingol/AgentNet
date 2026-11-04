@@ -4,6 +4,9 @@
 
 - Ubuntu 22.04, 24.04 or 26.04, Linux Mint or Pop!_OS, on an x86_64 PC with a desktop.
 - A **Claude Code** account. You sign in yourself and pay for your own usage.
+- Optional: an account at another model provider (Anthropic API, Amazon Bedrock, OpenAI, OpenRouter, …), added
+  after the install in Settings → Providers (see the manual, "Providers"). OpenAI and OpenRouter also need Node.js 18 or
+  newer with `npm`.
 - An internet connection, and a user account that can use `sudo` (only for a few system packages; AgentNet itself
   never needs root).
 - About 1 GB of free disk space, plus room for your projects.

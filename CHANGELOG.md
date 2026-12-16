@@ -1,5 +1,50 @@
 # Changelog
 
+## v0.1.4 (2026-12-16)
+
+### AgentNet Alpha 0.1.4
+
+### New
+- **Answer an agent's decisions with one click.** When an agent needs you to choose, its report ("For you") shows the
+  choices as buttons, plus a box for your own answer. Your answer reaches the agent at once while it runs, or relaunches
+  it with the answer once it has finished. From the command line: `agentnet answer`.
+- **Agents keep your to-do list current.** They reword, check off or withdraw the items they gave you when those no
+  longer apply, and an item closed by someone other than you shows who did it. A relaunched agent is told which of its
+  items are still open.
+- **Queue a task after another.** In Task tracking, drop a task that hasn't started onto another task's card: it starts
+  by itself once that task is done. **Unqueue** (or the card's ✕) drops the wait.
+- **Download chat artifacts.** A Download button in the artifact viewer saves any artifact as a file, including images
+  and files too big to preview.
+- **Sign in to Claude again from the app.** Settings → Providers shows whether your Claude Code sign-in works and has
+  **Sign in again**. It runs on the machine that runs AgentNet; you can also finish it from any browser with a code. On
+  a server: `agentnet providers claude login`.
+- **Expired sign-in banner.** When agents stop because your Claude sign-in expired, the app says so, offers **Sign in
+  again**, and then **Continue** to let the stopped agents go on.
+- **Crash recovery.** If AgentNet's background service crashes, it restarts, a banner tells you when, and the agents it
+  stopped are resumed (automatically, or with **Resume** in the banner). Settings → Limits → *Auto-resume after a crash*
+  turns the automatic part off.
+
+### Improved
+- AgentNet stays responsive with many agents: the agents' AgentNet tools answer quickly on busy machines, and the app
+  receives only what changed.
+- AgentNet watches its own memory and, if it ever gets close to the limit, restarts cleanly with your agents resumed.
+- Agents that were in the middle of a step when AgentNet stopped or restarted now continue where they were, instead of
+  coming back idle.
+- A scratch pad's Chat panel works wherever in your Net the pad's agent runs.
+- The user manual and the welcome tour cover the new features.
+
+### Fixed
+- AgentNet's background service crashing after a few days (or, on busy machines, within minutes) because its memory
+  kept growing, for example while a browser tab with the app was slow or in the background.
+- Agent processes left over after a crash: they are stopped before their agents are resumed.
+- Agents' AgentNet tool calls stalling on machines with many agents.
+- A scratch pad's Chat panel staying disabled when the pad's agent ran on another machine of your Net.
+
+### Notes
+- Linux x86_64 only (Windows through WSL2). You need your own Claude Code account.
+- This is pre-release software: back up your work.
+- Every release asset is listed in `SHA256SUMS`, which is signed (`SHA256SUMS.sig`), as is `manifest.json`.
+
 ## v0.1.3 (2026-11-04)
 
 ## AgentNet Alpha 0.1.3

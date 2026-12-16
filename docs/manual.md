@@ -56,7 +56,8 @@ if you like, and write. Replies show as formatted text with highlighted code (Co
 calls show as small cards you can open. It can use your Chrome through Claude in Chrome (in its own tab; screenshots
 show in the chat), and it makes **artifacts**: web pages, demos, SVG drawings, documents and code files, listed in the
 Artifacts panel on the right (◨). Pages and SVGs run there as a live preview, sealed off from AgentNet; **Code** shows
-the source. The composer has the same three modes as an agent: **Queue** (default), **/btw** and **Interrupt**.
+the source. **Download** (in the artifact viewer) saves any artifact as a file, including images and files too big
+to preview. The composer has the same three modes as an agent: **Queue** (default), **/btw** and **Interrupt**.
 **■ Stop** puts a chat to sleep; your next message wakes it with the whole conversation. ⌨ opens the chat's agent with
 its terminal. Each chat runs as an agent in its own folder on this machine, jailed like any other, and counts toward
 your limits and usage. The CLI has `agentnet chats` and `agentnet chat …`.
@@ -69,8 +70,15 @@ anywhere: message, interrupt or stop any agent. Agents can also message each oth
 
 ### Approvals
 
-When an agent asks for something only you may allow, the 🔔 shows it. Click it to approve or deny. Agents may also put
-things on your **to-do list** (decisions and actions outside AgentNet); those appear at the top of their report.
+When an agent asks for something only you may allow, the 🔔 shows it. Click it to approve or deny.
+
+Agents may also put things on your **to-do list** ("For you" at the top of their report): actions outside AgentNet
+(a command to run, a secret to set) and **decisions**. Tick an action off when you've done it. A decision shows its
+choices as buttons, plus a box to write your own answer; answering checks it off and tells the agent: at once while it
+runs, or by relaunching it with your answer once it has finished (untick *relaunch* to answer several decisions first
+and send them together). Agents keep their own items current: they reword, check off or withdraw items that no longer
+apply, and an item closed by someone other than you shows who did it. From the command line: `agentnet human-tasks
+<agent>` and `agentnet answer <agent> <item> <answer>`.
 
 ## 3. Task List, Schedules and scratch pads
 
@@ -78,7 +86,10 @@ things on your **to-do list** (decisions and actions outside AgentNet); those ap
 providers) a provider and its fallback options, and either
 **Auto** (starts as soon as there is room) or **Manual** (waits for Run). Drag to reorder. A task can be paused (its
 agent stops, the branch and session are kept), resumed, stopped, edited while waiting, and removed (it stays in
-History and can be re-added). The same list shows as a **kanban board** in its own window ("Tasks" in the sidebar).
+History and can be re-added). The same list shows as a **kanban board** in its own window (**Task tracking** in the sidebar): drag a card to
+another lane to run, queue, resume, restart or cancel it. **Queue a task after another:** drop a task that hasn't
+started onto another task's card, and it starts by itself once that task is done (**Unqueue** or the card's ✕ drops
+the wait).
 The default model, effort and provider for task runs (**Task runs: model / effort / provider**) are in Settings and on
 the Task List.
 
@@ -95,7 +106,7 @@ sorts ideas into topics, and can turn ideas into tasks on the Task List (the pad
 those start by themselves). You set what the pad agent may do. Pads have collapsible replies, and blocks can be
 retracted to one line. **💬 Chat** in a pad's header opens a chat with the pad's agent beside the document: messages are
 queued while it works (the default), **/btw** asks a side question without disturbing it, and **Interrupt** stops its
-current turn first.
+current turn first. The Chat works wherever in your Net the pad's agent runs.
 
 ## 4. Projects and merging
 
@@ -170,13 +181,25 @@ out** (on by default when fallback is allowed) and **Stop at** (the last provide
 agent can also be handed over by hand with **Switch provider now** on its page. Agents that run on a provider other than
 the Claude sign-in aren't wound down by Claude usage at all.
 
+**Signing in to Claude again:** the Claude Code sign-in card in Settings → Providers shows whether you are signed in
+and has **Sign in again** (or **Sign in to Claude**). It runs Claude's own sign-in on the machine that runs AgentNet;
+a browser opens there, or you open the link it shows from any browser and paste back the code. New agents use the new
+sign-in at once, and running ones pick it up by themselves. When an agent stops because your Claude sign-in expired,
+a banner says so and offers **Sign in again**; once you are signed in, **Continue** lets the stopped agents go on. On a
+headless machine: `agentnet providers claude login` (and `agentnet providers claude code <code>`).
+
 ## 7. Updates, feedback and shutdown
 
 - **Update**: a button appears when a newer signed release exists. It verifies, installs and restarts; agents are
   asked to save first. If the new release does not start, the previous one comes back.
 - **Feedback** sends a bug report or request only when you press send. Leave secrets and other people's personal data
   out of reports.
-- The daemon runs as a user service. Stopping it saves running agents first and they are resumed when it starts again.
+- The daemon runs as a user service. Stopping it saves running agents first and they are resumed when it starts again;
+  agents that were in the middle of a turn get a prompt to continue instead of coming back idle.
+- **If the daemon crashes**, it restarts by itself and a banner says when and why. The agents it left are resumed
+  automatically (Settings → Limits turns this off; after three crashes within six hours it waits for you), or with
+  **Resume** in the banner. AgentNet also watches its own memory and restarts cleanly, with your agents resumed, before
+  it runs out.
 - A remote shutdown switch exists for serious problems with a release; see the End-User Licence Agreement.
 
 ## 8. Command line
@@ -206,6 +229,7 @@ agentnet providers                            # what is configured, and who is o
 agentnet providers fallback on --mode switch --chain anthropic-api,openrouter
 agentnet providers out claude-signin --hours 3   # treat the Claude sign-in as out of usage for 3 hours
 agentnet providers ok claude-signin           # clear it again (providers limits lists who is out)
+agentnet providers claude login               # sign in to Claude again on this machine
 agentnet providers models bedrock             # every model a provider offers; providers show|hide ticks them
 agentnet providers map bedrock fable=<model id>   # what fable/opus/sonnet/haiku run at that provider
 agentnet start ~/code/app "Tidy the README" --provider openrouter --fallback off   # one provider, no fallback

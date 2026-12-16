@@ -1,26 +1,26 @@
 {
   "kind": "agentnet-release",
-  "version": "0.1.3",
-  "date": "2026-11-04",
-  "notes": "# AgentNet Alpha 0.1.3\n\n## New\n\n- **Fallback when usage runs out.** Under Settings → Providers → Fallback, switch it on and list the providers to use\n  after your default one. When a provider runs out (your Claude plan's 5-hour or 7-day usage, a rate-limit or billing\n  error, or you mark it out), new agents start on the next provider of the list. In *switch* mode, running agents save\n  hand-over notes and continue there in a fresh session.\n  - Mark a provider out of usage for a few hours, or until you clear it.\n  - Each task can turn fallback off or set the last provider it may use (**Stop at**).\n  - Hand a running agent over to the next provider by hand.\n  - Command line: `agentnet providers fallback|limits|out|ok` and `agentnet switch-provider <agent>`.\n- **New provider recipes:** the **Anthropic API** (the same Claude models, billed per use to your own API key, a good\n  first fallback), **OpenAI** and **OpenRouter** (other companies' models, run in OpenCode). Add them under\n  Settings → Providers → Add.\n- **Every provider's models in every model list.** Each one shows its provider, for example \"Sonnet 5.5 (AWS Bedrock)\".\n  Picking one also picks the provider. In Settings → Providers you can:\n  - set what Fable, Opus, Sonnet and Haiku run at each provider;\n  - list the models a provider offers (Bedrock, gateways) and tick the ones the pickers show.\n  - Command line: `agentnet providers models|map|show|hide`.\n\n## Improved\n\n- The provider is picked next to the model and effort everywhere: New agent, to-dos and task defaults.\n- Agents that run on another provider are no longer wound down when your Claude subscription's usage runs low.\n- The welcome tutorial uses the same model list as the rest of the app, and mentions task folders and Chat.\n- The user manual covers providers, fallback and copying from terminals.\n\n## Fixed\n\n- **Copying from the built-in terminals works.** Select text, then press Ctrl+Shift+C, Ctrl+C, Ctrl+Insert, or\n  right-click. Before, the copy keys were sent to the program as Ctrl+C. Ctrl+C without a selection still stops the\n  program.\n- Installed releases now include the provider recipes, so Settings → Providers → Add lists them.\n- Scratch pads in a home Net of several machines: switching a pad's agent on or off no longer starts duplicate agents.\n  Only the machine running the pad's agent acts on the switch.",
+  "version": "0.1.4",
+  "date": "2026-12-16",
+  "notes": "## AgentNet Alpha 0.1.4\n\n### New\n- **Answer an agent's decisions with one click.** When an agent needs you to choose, its report (\"For you\") shows the\n  choices as buttons, plus a box for your own answer. Your answer reaches the agent at once while it runs, or relaunches\n  it with the answer once it has finished. From the command line: `agentnet answer`.\n- **Agents keep your to-do list current.** They reword, check off or withdraw the items they gave you when those no\n  longer apply, and an item closed by someone other than you shows who did it. A relaunched agent is told which of its\n  items are still open.\n- **Queue a task after another.** In Task tracking, drop a task that hasn't started onto another task's card: it starts\n  by itself once that task is done. **Unqueue** (or the card's ✕) drops the wait.\n- **Download chat artifacts.** A Download button in the artifact viewer saves any artifact as a file, including images\n  and files too big to preview.\n- **Sign in to Claude again from the app.** Settings → Providers shows whether your Claude Code sign-in works and has\n  **Sign in again**. It runs on the machine that runs AgentNet; you can also finish it from any browser with a code. On\n  a server: `agentnet providers claude login`.\n- **Expired sign-in banner.** When agents stop because your Claude sign-in expired, the app says so, offers **Sign in\n  again**, and then **Continue** to let the stopped agents go on.\n- **Crash recovery.** If AgentNet's background service crashes, it restarts, a banner tells you when, and the agents it\n  stopped are resumed (automatically, or with **Resume** in the banner). Settings → Limits → *Auto-resume after a crash*\n  turns the automatic part off.\n\n### Improved\n- AgentNet stays responsive with many agents: the agents' AgentNet tools answer quickly on busy machines, and the app\n  receives only what changed.\n- AgentNet watches its own memory and, if it ever gets close to the limit, restarts cleanly with your agents resumed.\n- Agents that were in the middle of a step when AgentNet stopped or restarted now continue where they were, instead of\n  coming back idle.\n- A scratch pad's Chat panel works wherever in your Net the pad's agent runs.\n- The user manual and the welcome tour cover the new features.\n\n### Fixed\n- AgentNet's background service crashing after a few days (or, on busy machines, within minutes) because its memory\n  kept growing, for example while a browser tab with the app was slow or in the background.\n- Agent processes left over after a crash: they are stopped before their agents are resumed.\n- Agents' AgentNet tool calls stalling on machines with many agents.\n- A scratch pad's Chat panel staying disabled when the pad's agent ran on another machine of your Net.\n\n### Notes\n- Linux x86_64 only (Windows through WSL2). You need your own Claude Code account.\n- This is pre-release software: back up your work.\n- Every release asset is listed in `SHA256SUMS`, which is signed (`SHA256SUMS.sig`), as is `manifest.json`.",
   "assets": [
     {
-      "name": "AgentNet_0.1.3_amd64.deb",
+      "name": "AgentNet_0.1.4_amd64.deb",
       "platform": "linux-x64",
-      "sha256": "2f011eb62026bce0342b19f278967bdcf5a8be7aef2a7bba85cd4460fde01300",
-      "size": 1409844
+      "sha256": "1265b383d4b77f4334d464d0e10dc888fdb769022e744109ea2308851b6a7f2a",
+      "size": 1416950
     },
     {
-      "name": "agentnet-alpha-0.1.3-linux-x64.tar.gz",
+      "name": "agentnet-alpha-0.1.4-linux-x64.tar.gz",
       "platform": "linux-x64",
-      "sha256": "1f88c4f2520f5af6fca7821802bb4240050d3e483276a9d6a9d88aa2d1dca977",
-      "size": 42591503
+      "sha256": "13b5a1ffe6c1fe7e66122fca353474bdbf358db76509f18ed2dd02e27ce6c3f7",
+      "size": 42706353
     },
     {
-      "name": "agentnet-headless-0.1.3-linux-x64.tar.gz",
+      "name": "agentnet-headless-0.1.4-linux-x64.tar.gz",
       "platform": "linux-x64-headless",
-      "sha256": "a7d497bded77720d64e05b8d6b54951c8a90ab68ba3de537862342f797e6ec7d",
-      "size": 42592813
+      "sha256": "ee4c0559f61fb11772a86e1020e62fbf8b56edc18171262859466e8f180efb6e",
+      "size": 42707671
     }
   ]
 }
